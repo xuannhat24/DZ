@@ -20,7 +20,8 @@ class NhanVienController extends Controller
             'nhan_viens.so_dien_thoai',
             'nhan_viens.id_chuc_vu',
             'chuc_vus.ten_chuc_vu',
-            'nhan_viens.tinh_trang'
+            'nhan_viens.tinh_trang',
+            'chuc_vus.deleted_at as deleted_at_chuc_vu'
         )
         ->get();
 

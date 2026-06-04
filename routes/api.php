@@ -21,6 +21,13 @@ Route::get("admin/khach-hang/get-by-id/{id}",[KhachHangController::class,'getByI
 Route::get("admin/chuc-vu/get-open",[ChucVuController::class,'getOpen']);
 Route::get("admin/chuc-vu/get-all",[ChucVuController::class,'getAll']);
 Route::get("admin/nhan-vien/get-all",[NhanVienController::class,'getAll']);
+Route::get("admin/nha-cung-cap/get-all",[NhaCungCapController::class,'getAll']);
+
+Route::delete(
+    "admin/chuc-vu/delete/{id}",
+    [ChucVuController::class, 'destroy']
+);
+
 
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();

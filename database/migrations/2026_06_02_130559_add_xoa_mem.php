@@ -11,11 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('khu_vuc_bans', function (Blueprint $table) {
-            $table->id();
-            $table->string('ten_khu_vuc');
-            $table->string('mo_ta')->nullable();
-            $table->timestamps();
+        Schema::table('chuc_vus', function (Blueprint $table) {
+            $table->softDeletes();
         });
     }
 
@@ -24,6 +21,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('khu_vuc_bans');
+        Schema::table('chuc_vus', function (Blueprint $table) {
+            //
+        });
     }
 };

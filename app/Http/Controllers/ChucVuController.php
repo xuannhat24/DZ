@@ -35,6 +35,23 @@ class ChucVuController extends Controller
         
     }
    
- 
+    public function destroy($id)
+    {
+        $chucVu = ChucVu::find($id);
+        if (!$chucVu) {
+            return response()->json([
+                'status' => 0,
+                'message' => 'Chức vụ không tồn tại'
+            ], 204);
+        } else {
+            $chucVu->delete();
+            return response()->json([
+                'status' => 1,
+                'message' => 'Xóa thành công'
+            ]);
+        }
 
+
+        
+    }
 }
